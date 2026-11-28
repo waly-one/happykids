@@ -68,6 +68,10 @@
   @keyframes jsFlicker{0%{opacity:.25;}50%{opacity:.5;}100%{opacity:.3;}}
   #vignette{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 22vw 6vw #000;mix-blend-mode:multiply;z-index:8;}
   #danger{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 12vw 4vw rgba(180,0,0,0);z-index:9;transition:box-shadow .35s;}
+  /* buried in a ball pit: plastic balls fill the lower part of the view */
+  #pitBalls{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;transition:opacity .25s;overflow:hidden;}
+  #pitBalls.on{opacity:1;}
+  #pitBalls i{position:absolute;border-radius:50%;box-shadow:inset -0.6vmin -0.9vmin 1.6vmin rgba(0,0,0,.55);}
   #grain{
     position:fixed;inset:0;pointer-events:none;opacity:.045;z-index:8;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
@@ -290,6 +294,7 @@
 <div id="stage"></div>
 <div id="vignette"></div>
 <div id="danger"></div>
+<div id="pitBalls"></div>
 <div id="grain"></div>
 <div id="buzz"></div>
 <div id="staticFlash"></div>
@@ -337,6 +342,7 @@
     <b>3 tlačítka</b> na zdech a od <b>3. patra</b> najít na zemi <b>papír s kódem</b> a zadat ho u východu. Baterka vydrží jen chvíli — sbírej svítící <b>baterie</b>, jinak se ponoříš do <b>úplné tmy</b>, kde jsou děti odvážnější.
     Když tě něco uvidí, utíkej a zahni za roh — sprintem utečeš každému, jen ne napořád.
     Přikrčený u automatu jsi <b>schovaný</b> a Steve tě nevidí. Poslouchej jeho kroky — a hihňání dětí.
+    Ještě líp se schováš v <b>bazénu s balónky</b>: přikrč se u něj a zůstaň stát. Tam tě nenajde nikdo — pokud tě Steve neviděl skočit dovnitř.
     Každý útěk tě zavede o <b>patro níž</b>: větší bludiště, rychlejší Steve, víc dětí.
     První dítě, které tě na patře chytí, tě jen vyděsí — druhé už ne.<span class="only-desktop"> <b>P / Esc</b> = pauza.</span>
     Od 3. patra se ve tmě toulá <b>Hopsík</b> — hýbe se jen tam, kam nesvítí tvoje baterka.
@@ -438,6 +444,7 @@ cs: {
     <b>3 tlačítka</b> na zdech a od <b>3. patra</b> najít na zemi <b>papír s kódem</b> a zadat ho u východu. Baterka vydrží jen chvíli — sbírej svítící <b>baterie</b>, jinak se ponoříš do <b>úplné tmy</b>, kde jsou děti odvážnější.
     Když tě něco uvidí, utíkej a zahni za roh — sprintem utečeš každému, jen ne napořád.
     Přikrčený u automatu jsi <b>schovaný</b> a Steve tě nevidí. Poslouchej jeho kroky — a hihňání dětí.
+    Ještě líp se schováš v <b>bazénu s balónky</b>: přikrč se u něj a zůstaň stát. Tam tě nenajde nikdo — pokud tě Steve neviděl skočit dovnitř.
     Každý útěk tě zavede o <b>patro níž</b>: větší bludiště, rychlejší Steve, víc dětí.
     První dítě, které tě na patře chytí, tě jen vyděsí — druhé už ne.<span class="only-desktop"> <b>P / Esc</b> = pauza.</span>
     Od 3. patra se ve tmě toulá <b>Hopsík</b> — hýbe se jen tam, kam nesvítí tvoje baterka.
@@ -477,7 +484,7 @@ cs: {
   'm.battBack':'Světlo je zpátky!', 'm.battPlus':'+ baterie',
   'm.token':(a,b)=> 'Žeton '+a+'/'+b, 'm.button':(a,b)=> 'Tlačítko '+a+'/'+b,
   'm.mapToken':'Žeton zakreslen do mapy', 'm.mapButton':'Tlačítko zakresleno do mapy', 'm.mapPaper':'Papír zakreslen do mapy',
-  'hide.hidden':'Schovaný', 'hide.crouch':'Přikrčený',
+  'hide.hidden':'Schovaný', 'hide.crouch':'Přikrčený', 'hide.pit':'V bazénu – schovaný', 'hide.pitSeen':'Steve tě viděl!',
   'paper.head':'Zmačkaný papír',
   'paper.text':(code, hard)=> 'Někdo to načmáral fixou na útržek účtenky:'+code+'Kód k zámku u východu.'+(hard ? ' Zapamatuj si ho.' : ''),
   'v.seeYou':'Vidím tě.', 'v.found':'Našel jsem tě.', 'v.goodbye':'Sbohem.', 'v.worse':'Dole je to horší.',
@@ -496,6 +503,7 @@ en: {
     <b>3 buttons</b> on the walls, and from <b>floor 3</b> find a <b>paper with a code</b> on the floor and enter it at the exit. The flashlight only lasts a while — pick up glowing <b>batteries</b>, or you'll sink into <b>total darkness</b>, where the kids get bolder.
     When something sees you, run and turn a corner — sprinting outruns anyone, just not forever.
     Crouching by a cabinet you're <b>hidden</b> and Steve can't see you. Listen for his footsteps — and the kids' giggling.
+    A <b>ball pit</b> hides you even better: crouch next to one and stay still. Nobody finds you in there — unless Steve saw you dive in.
     Every escape takes you <b>one floor down</b>: a bigger maze, a faster Steve, more kids.
     The first kid that catches you on a floor only scares you — the second one doesn't.<span class="only-desktop"> <b>P / Esc</b> = pause.</span>
     From floor 3, <b>Hoppy</b> roams the dark — he only moves where your flashlight isn't pointing.
@@ -535,7 +543,7 @@ en: {
   'm.battBack':'The light is back!', 'm.battPlus':'+ battery',
   'm.token':(a,b)=> 'Token '+a+'/'+b, 'm.button':(a,b)=> 'Button '+a+'/'+b,
   'm.mapToken':'Token marked on the map', 'm.mapButton':'Button marked on the map', 'm.mapPaper':'Paper marked on the map',
-  'hide.hidden':'Hidden', 'hide.crouch':'Crouching',
+  'hide.hidden':'Hidden', 'hide.crouch':'Crouching', 'hide.pit':'In the ball pit – hidden', 'hide.pitSeen':'Steve saw you!',
   'paper.head':'Crumpled paper',
   'paper.text':(code, hard)=> 'Someone scrawled this in marker on a torn receipt:'+code+'The code for the lock at the exit.'+(hard ? ' Remember it.' : ''),
   'v.seeYou':'I see you.', 'v.found':'Found you.', 'v.goodbye':'Goodbye.', 'v.worse':"It's worse down there.",
@@ -2262,6 +2270,9 @@ function resolveCircle(pos, radius){
 let player, steve, elapsed, running, gameEnded, battery;
 let stamina = 100, exhausted = false;
 let crouching = false, playerHidden = false, eyeH = EYE_H, playerMoving = false;
+// buried in a ball pit: pit = the ballpit prop you're in, pitOut = where you climb back out,
+// pitSpotted = Steve saw you dive in, so it doesn't hide you from him
+let pit = null, pitOut = null, pitSpotted = false;
 let bobPhase = 0;
 let subtitleTimeout = null;
 
@@ -2520,6 +2531,7 @@ function newGame(floor){
   document.getElementById('tbCrouch').classList.remove('on');
   releaseJoy();
   crouching = false; playerHidden = false; eyeH = EYE_H; lastLockedMsg = -99;
+  pit = null; pitOut = null; pitSpotted = false; pitBallsEl.classList.remove('on');
   descent = null; fadeEl.style.opacity = 0;
   pickPatrolTarget(performance.now()/1000);
   player = { x: CELL/2, z: CELL/2 };
@@ -2547,8 +2559,9 @@ function advanceSteve(dt,t){
   let target = null, bestD = 1e9;
   for(const p of simPlayers()){
     const dd = Math.hypot(steve.x-p.x, steve.z-p.z);
-    // crouching behind an arcade cabinet hides you — unless Steve is right on top of you
-    if(dd < CELL*7 && dd < bestD && hasLineOfSight(steve, p) && (!p.hidden || dd < 1.3)){ bestD = dd; target = p; }
+    // crouching behind an arcade cabinet hides you — unless Steve is right on top of you;
+    // a ball pit hides you completely, unless he saw you dive in (then p.hidden is false)
+    if(dd < CELL*7 && dd < bestD && hasLineOfSight(steve, p) && (!p.hidden || (dd < 1.3 && !p.inPit))){ bestD = dd; target = p; }
   }
   if(target){
     steve.lastSeen = t;
@@ -2579,7 +2592,7 @@ function advanceSteve(dt,t){
 }
 function simPlayers(){
   const list = [];
-  if(running && !gameEnded && player) list.push({id:'me', x:player.x, z:player.z, yaw:yaw, isMe:true, hidden:playerHidden});
+  if(running && !gameEnded && player) list.push({id:'me', x:player.x, z:player.z, yaw:yaw, isMe:true, hidden:playerHidden, inPit:!!pit});
   return list;
 }
 function onSighted(p, t){
@@ -2609,7 +2622,8 @@ function advanceKids(dt,t){
       if(((-kx)*fx + (-kz)*fz)/d > 0.55 && (d < CELL*1.2 || hasLineOfSight(k, p))) watched = true;
     }
     // it senses you through a wall only when you're practically touching it
-    const sees = d < 1.6 || (d < CELL*5 && hasLineOfSight(k, p));
+    // …and never finds you buried in a ball pit
+    const sees = !p.inPit && (d < 1.6 || (d < CELL*5 && hasLineOfSight(k, p)));
     if(sees){ k.alertUntil = t + KID_MEMORY; k.lastKnown = cellAt(p.x, p.z); k.lostDist = null; }
     else if(t < (k.alertUntil || 0)){
       if(k.lostDist == null) k.lostDist = d; // the moment you slipped out of sight
@@ -2796,6 +2810,8 @@ function step(dt,t){
   playerMoving = moveAmt > 0;
 
   crouching = !!keys['c'] || crouchToggle;
+  // in a ball pit: moving or standing up climbs back out
+  if(pit && (!crouching || playerMoving)) leavePit();
   let sprinting = false;
   if(keys['shift'] && !crouching && (mf||mr) && stamina>0 && !exhausted){
     sprinting = true;
@@ -2819,7 +2835,7 @@ function step(dt,t){
     player.z += (dz/len)*spd*dt;
     bobPhase += dt*(crouching ? 5 : (sprinting ? 12 : 8))*moveAmt;
   }
-  eyeH += ((crouching ? 1.0 : EYE_H) - eyeH) * Math.min(1, dt*10);
+  eyeH += ((pit ? 0.55 : crouching ? 1.0 : EYE_H) - eyeH) * Math.min(1, dt*10);
   const drain = sprinting ? BATTERY_DRAIN.sprint : ((mf||mr) ? BATTERY_DRAIN.walk : BATTERY_DRAIN.idle);
   const prevBattery = battery;
   battery = Math.max(0, battery - dt*drain);
@@ -2843,20 +2859,25 @@ function step(dt,t){
   checkWallButtons();
   checkCodePaper();
   animateGrate(dt);
-  resolveCircle(player, PR);
-  player.x = Math.max(PR, Math.min(COLS*CELL-PR, player.x));
-  player.z = Math.max(PR, Math.min(ROWS*CELL-PR, player.z));
-  playerHidden = crouching && nearCabinet(player.x, player.z, PR+0.5);
+  if(!pit){
+    resolveCircle(player, PR);
+    player.x = Math.max(PR, Math.min(COLS*CELL-PR, player.x));
+    player.z = Math.max(PR, Math.min(ROWS*CELL-PR, player.z));
+    // crouching still next to a ball pit buries you in it
+    if(crouching && !playerMoving){ const bp = nearBallPit(player.x, player.z); if(bp) enterPit(bp, t); }
+  }
+  playerHidden = pit ? !pitSpotted : (crouching && nearCabinet(player.x, player.z, PR+0.5));
   const hideEl = document.getElementById('hideState');
   hideEl.classList.toggle('hidden', !crouching);
   hideEl.classList.toggle('safe', playerHidden);
-  hideEl.textContent = T(playerHidden ? 'hide.hidden' : 'hide.crouch');
+  hideEl.textContent = T(pit ? (pitSpotted ? 'hide.pitSeen' : 'hide.pit') : playerHidden ? 'hide.hidden' : 'hide.crouch');
 
   advanceSteve(dt,t);
   updateMusic();
   advanceKids(dt,t);
   for(const k of kids){
-    if(Math.hypot(player.x-k.x, player.z-k.z) < PR+0.4){
+    // a kid can't reach you under the balls
+    if(!pit && Math.hypot(player.x-k.x, player.z-k.z) < PR+0.4){
       if(kidScareUsed){ caught('kids', k.group.userData.doll); return; }
       kidScare(k);
       break;
@@ -2864,7 +2885,7 @@ function step(dt,t){
   }
   advanceMascots(dt,t);
   for(const m of mascots){
-    if(Math.hypot(player.x-m.x, player.z-m.z) < PR+0.5){ caught('mascot'); return; }
+    if(!pit && Math.hypot(player.x-m.x, player.z-m.z) < PR+0.5){ caught('mascot'); return; }
   }
   checkNotes();
   updateScares(dt,t);
@@ -3091,7 +3112,7 @@ function advanceMascots(dt,t){
     if(!m.cell){ m.cell = cellAt(m.x, m.z); m.path = []; }
     const d = Math.hypot(player.x-m.x, player.z-m.z);
     // it notices you like the kids do, but remembers longer — it's at home in the dark
-    const sees = d < 1.6 || (d < CELL*6 && hasLineOfSight(m, player));
+    const sees = !pit && (d < 1.6 || (d < CELL*6 && hasLineOfSight(m, player)));
     if(sees){ m.alertUntil = t + 8; m.lastKnown = cellAt(player.x, player.z); }
     if(t > (m.alertUntil || 0)) continue;
     if(inFlashlight(m)){
@@ -3906,7 +3927,7 @@ function makeBatteryCard(){
 // wide one never swings into the wall it stands against.
 // h = height in metres, a = aspect of the cropped image, r = footprint half-size, n = how common
 const PROP_TYPES = {
-  ballpit:  {h:0.95, a:1.64, r:0.6,  n:3},
+  ballpit:  {h:0.95, a:1.64, r:0.6,  n:0}, // placed on their own (hiding places), see buildDecor
   slide:    {h:1.3,  a:1.47, r:0.55, n:2},
   blocks:   {h:0.85, a:1.06, r:0.4,  n:3},
   teddy:    {h:0.75, a:0.8,  r:0.3,  n:3},
@@ -3966,18 +3987,29 @@ function buildDecor(){
   };
 
   // standing props, a few cells apart from each other
-  const bag = [];
-  for(const n in PROP_TYPES) for(let i=0;i<PROP_TYPES[n].n;i++) bag.push(n);
-  const want = Math.min(30, Math.round(ROWS*COLS/18)), placed = [];
-  for(let tries=0; tries<want*15 && placed.length<want; tries++){
-    const r = Math.floor(rng()*ROWS), c = Math.floor(rng()*COLS);
-    if(!free(r,c) || placed.some(([a,b])=> Math.abs(a-r)+Math.abs(b-c) < 3)) continue;
-    const type = bag[Math.floor(rng()*bag.length)], pt = PROP_TYPES[type];
+  const placed = [];
+  const standProp = (type, r, c)=>{
+    const pt = PROP_TYPES[type];
     // far enough out that the card's edge stays clear of the wall when it turns
     const inset = Math.max(pt.r, pt.h*pt.a/2*Math.sin(PROP_TURN)) + 0.05;
     const p = place(type, r, c, inset, (rng()-0.5)*1.6);
     placed.push([r,c]);
     propRects.push({x:p.x-pt.r, z:p.z-pt.r, w:pt.r*2, d:pt.r*2});
+  };
+  // ball pits first: they are hiding places, so every floor gets about one per 45 cells, spread out
+  const pitWant = Math.round(ROWS*COLS/45);
+  for(let tries=0, n=0; tries<pitWant*20 && n<pitWant; tries++){
+    const r = Math.floor(rng()*ROWS), c = Math.floor(rng()*COLS);
+    if(!free(r,c) || placed.some(([a,b])=> Math.abs(a-r)+Math.abs(b-c) < 4)) continue;
+    standProp('ballpit', r, c); n++;
+  }
+  const bag = [];
+  for(const n in PROP_TYPES) for(let i=0;i<PROP_TYPES[n].n;i++) bag.push(n);
+  const want = placed.length + Math.min(30, Math.round(ROWS*COLS/18));
+  for(let tries=0; tries<want*15 && placed.length<want; tries++){
+    const r = Math.floor(rng()*ROWS), c = Math.floor(rng()*COLS);
+    if(!free(r,c) || placed.some(([a,b])=> Math.abs(a-r)+Math.abs(b-c) < 3)) continue;
+    standProp(bag[Math.floor(rng()*bag.length)], r, c);
   }
   // children's drawings taped to the walls
   const artWant = Math.min(14, Math.round(ROWS*COLS/30));
@@ -4023,6 +4055,63 @@ function buildBalls(){
     mesh.setColorAt(i, col.setHex(BALL_COLORS[Math.floor(rng()*BALL_COLORS.length)]));
   });
   scene.add(mesh); decorMeshes.push(mesh);
+}
+
+/* ---- hiding in a ball pit ---- */
+// the balls you see around you while buried: drawn once, shown by #pitBalls.on
+const pitBallsEl = document.getElementById('pitBalls');
+(function(){
+  const css = h=> '#'+h.toString(16).padStart(6,'0');
+  let html = '';
+  for(let i=0;i<90;i++){
+    const s = 9 + Math.random()*9;                       // size in vmin
+    const left = -8 + Math.random()*108;                 // %
+    // a thick layer along the bottom, thinning out toward the middle of the screen
+    const top = 100 - Math.pow(Math.random(), 1.8)*58;  // %
+    const col = css(BALL_COLORS[Math.floor(Math.random()*BALL_COLORS.length)]);
+    html += '<i style="width:'+s.toFixed(1)+'vmin;height:'+s.toFixed(1)+'vmin;left:'+left.toFixed(1)+'%;top:calc('+top.toFixed(1)+'% - '+(s/2).toFixed(1)
+      +'vmin);background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.55) 0, '+col+' 28%, '+col+' 55%, rgba(0,0,0,.75) 100%);"></i>';
+  }
+  pitBallsEl.innerHTML = html;
+})();
+function nearBallPit(x, z){
+  for(const p of props){
+    if(p.type !== 'ballpit') continue;
+    const r = PROP_TYPES.ballpit.r;
+    const cx = Math.max(p.x-r, Math.min(x, p.x+r)), cz = Math.max(p.z-r, Math.min(z, p.z+r));
+    if(Math.hypot(x-cx, z-cz) < PR+0.45) return p;
+  }
+  return null;
+}
+function enterPit(p, t){
+  pit = p; pitOut = {x:player.x, z:player.z};
+  // Steve saw you a moment ago: he knows where you went
+  pitSpotted = t - steve.lastSeen < 0.4;
+  player.x = p.x; player.z = p.z;
+  if(p.mesh) p.mesh.visible = false; // you're inside the card now
+  pitBallsEl.classList.add('on');
+  ballRustle();
+  haptic(40);
+}
+function leavePit(){
+  if(pit.mesh) pit.mesh.visible = true;
+  player.x = pitOut.x; player.z = pitOut.z;
+  pit = null; pitOut = null; pitSpotted = false;
+  pitBallsEl.classList.remove('on');
+  ballRustle();
+}
+// plastic balls clattering as you dig in or climb out
+function ballRustle(){
+  if(!actx) return;
+  const len = Math.floor(actx.sampleRate*0.45), buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<len;i++){
+    const env = Math.pow(1 - i/len, 1.4);
+    d[i] = (Math.random() < 0.025 ? (Math.random()*2-1) : (Math.random()*2-1)*0.12) * env;
+  }
+  const s = actx.createBufferSource(); s.buffer = buf;
+  const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = 0.7;
+  const g = actx.createGain(); g.gain.value = 0.6;
+  s.connect(f); f.connect(g); g.connect(masterGain); s.start();
 }
 
 // paper flag garlands strung across corridors just under the ceiling (one mesh for the whole floor)
@@ -4250,6 +4339,12 @@ function drawMinimap(){
     if(!b.seen || b.taken) continue;
     mctx.fillStyle = '#3df2ff';
     mctx.fillRect(b.x*sx-1.5, b.z*sy-1.5, 3, 3);
+  }
+  // ball pits you've walked past: places to hide
+  mctx.fillStyle = '#ff2bd6';
+  for(const p of props){
+    if(p.type !== 'ballpit' || !explored.has(p.r*COLS+p.c)) continue;
+    mctx.beginPath(); mctx.arc(p.x*sx, p.z*sy, 2.5, 0, Math.PI*2); mctx.fill();
   }
   // on Easy every token is marked from the start, with a pulsing ring so it's easy to spot on the dark map
   const showAllTokens = difficulty === 'easy';
