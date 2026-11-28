@@ -41,6 +41,8 @@ Nejlépe se sluchátky.</p>
 <div class="grid" id="scare"></div>
 <h2>Lehké lekačky</h2>
 <div class="grid" id="minor"></div>
+<h2>Anglické hlasy (sounds/en)</h2>
+<div class="grid" id="en"></div>
 
 <div id="summary">Zatím nic neoznačeno.</div>
 
@@ -52,7 +54,10 @@ const GROUPS = {
   voices: [['kids_kdejsi','„Kde jsi?“ – šepot zblízka'],['kids_vidime','„Vidíme tě…“ – při vyděšení'],['kids_pojd','„Pojď si s námi hrát.“ – když tě chytí']],
   scare: [['shriek','výkřik při vyděšení']],
   minor: [['kids_zatebou','„Jsem za tebou.“ – šepot za zády'],['hand_slap','plácnutí dlaní – otisky na obrazovce'],['kid_run','běžící kroky – přebíhající stín'],
-          ['lamp_pop','prasknutí zářivky – lampa'],['flashlight_flicker','cvakání a bzučení – baterka']]
+          ['lamp_pop','prasknutí zářivky – lampa'],['flashlight_flicker','cvakání a bzučení – baterka']],
+  en: [['en/steve_vidim','Steve: „I see you.“'],['en/steve_nasel','Steve: „Found you.“'],['en/steve_sbohem','Steve: „Goodbye.“'],
+       ['en/steve_dole','Steve: „It\'s worse down there.“'],['en/kids_kdejsi','„Where are you?“'],['en/kids_vidime','„We see you…“'],
+       ['en/kids_pojd','„Come play with us.“'],['en/kids_zatebou','„I\'m behind you.“']]
 };
 let ctx = null, reverb = null;
 const buffers = {}, raw = {};
@@ -77,7 +82,7 @@ function trim(buf, maxSec){
     for(let i=0;i<fade;i++) o[end-start-1-i] *= i/fade; }
   return out;
 }
-const MAXLEN = {giggles:3.2, voices:2.5, scare:1.6, minor:2.5};
+const MAXLEN = {giggles:3.2, voices:2.5, scare:1.6, minor:2.5, en:2.5};
 function play(name, mode){
   if(!ctx || !buffers[name]) return;
   const src = ctx.createBufferSource();
