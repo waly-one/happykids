@@ -2265,15 +2265,17 @@ let crouching = false, playerHidden = false, eyeH = EYE_H, playerMoving = false;
 let bobPhase = 0;
 let subtitleTimeout = null;
 
-// walk 2.6 m/s, sprint 4.3 m/s: Steve is faster than a walk but slower than a sprint,
-// kids roughly match your walk — you can always get away by running and breaking line of sight.
-// Easy is the exception: Steve and the kids are slower than your walk, sprint lasts longer
-// and most dead ends are opened into loops (braid), so a chase rarely ends in a corner.
+// walk 2.6 m/s, sprint 4.3 m/s. The three levels step up evenly:
+//   Easy   – Steve and the kids are slower than your walk, a sprint lasts ~7.7 s, 3/4 of dead ends are loops
+//   Medium – Steve is a little faster than your walk, kids a little slower, sprint ~5.9 s, 2/5 of dead ends are loops
+//   Hard   – both are faster than your walk, sprint ~4.8 s, only a few loops
+// Steve's chase never reaches your sprint (capped at 3.9 m/s deeper down), so a full sprint
+// gains about 14 m on Easy, 8 m on Medium and 4 m on Hard on the first floor — enough to break line of sight.
 // braid = share of dead ends opened up, sprintDrain = stamina % per second of sprint
 const DIFFICULTIES = {
   easy:   { wander: 1.4, hunt: 2.4, loseSightAfter: 2.5, kid: 1.9, braid: 0.75, sprintDrain: 13 },
-  medium: { wander: 1.9, hunt: 3.2, loseSightAfter: 5, kid: 2.8, braid: 0, sprintDrain: 22 },
-  hard:   { wander: 2.2, hunt: 3.6, loseSightAfter: 7, kid: 3.2, braid: 0, sprintDrain: 22 }
+  medium: { wander: 1.7, hunt: 2.9, loseSightAfter: 4,   kid: 2.4, braid: 0.4,  sprintDrain: 17 },
+  hard:   { wander: 2.0, hunt: 3.4, loseSightAfter: 6,   kid: 2.9, braid: 0.15, sprintDrain: 21 }
 };
 let difficulty = 'medium';
 
